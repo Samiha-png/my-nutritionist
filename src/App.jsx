@@ -10,16 +10,16 @@ import {
    STATIC DATA
 ───────────────────────────────────────────── */
 const photos = [
-  { file: "photo-1.jpg", caption: "A little moment, a big memory ♡", label: "memory no. 01" },
-  { file: "photo-2.jpg", caption: "The kind of days I wish I could replay.", label: "memory no. 02" },
-  { file: "photo-3.jpg", caption: "My favourite kind of chaos.", label: "memory no. 03" },
-  { file: "photo-4.jpg", caption: "More memories waiting to happen ✨", label: "memory no. 04" },
+  { file: "pic1.jpeg", caption: "A little moment, a big memory ♡", label: "memory no. 01" },
+  { file: "pic2.jpeg", caption: "The kind of days I wish I could replay.", label: "memory no. 02" },
+  { file: "pic3.JPG", caption: "My favourite kind of chaos.", label: "memory no. 03" },
+  { file: "pic4.jpeg", caption: "More memories waiting to happen ✨", label: "memory no. 04" },
 ];
 
 const catPhotos = [
-  { file: "cat-1.jpg", caption: "the little boss of the house" },
-  { file: "cat-2.jpg", caption: "professional napper" },
-  { file: "cat-3.jpg", caption: "tiny paws, big personality" },
+  { file: "stela.JPG", caption: "the little boss of the house" },
+  { file: "stela2.JPG", caption: "professional napper" },
+  { file: "stela3.jpeg", caption: "tiny paws, big personality" },
 ];
 
 const coffeeQuotes = [
@@ -92,15 +92,15 @@ const defaultTimeline = [
 function getCountdown() {
   const now = new Date();
   let year = now.getFullYear();
-  let target = new Date(year, 11, 29, 0, 0, 0);
-  if (target <= now) target = new Date(year + 1, 11, 29, 0, 0, 0);
+  let target = new Date(year, 11, 30, 0, 0, 0);
+  if (target <= now) target = new Date(year + 1, 11, 30, 0, 0, 0);
   const diff = Math.max(0, target - now);
   return {
     days: Math.floor(diff / 86400000),
     hours: Math.floor((diff / 3600000) % 24),
     minutes: Math.floor((diff / 60000) % 60),
     seconds: Math.floor((diff / 1000) % 60),
-    isToday: now.getMonth() === 11 && now.getDate() === 29
+    isToday: now.getMonth() === 11 && now.getDate() === 30
   };
 }
 
@@ -115,7 +115,7 @@ function FloatingDecor() {
         <motion.span
           key={i}
           className={`float float-${i % 6}`}
-          style={{ left: `${(i * 17 + 5) % 97}%`, top: `${(i * 29 + 7) % 94}%` }}
+          style={{ left: `${(i * 17 + 5) % 97}%`, top: `${(i * 30 + 7) % 94}%` }}
           animate={{ y: [0, -14, 0], rotate: [0, i % 2 ? 10 : -10, 0], opacity: [.4, .85, .4] }}
           transition={{ duration: 5 + (i % 4), repeat: Infinity, delay: i * .2 }}
         >
@@ -299,42 +299,129 @@ export default function App() {
           {musicOn ? <Pause size={14}/> : <Play size={14}/>} <span>{musicOn ? "pause" : "play"}</span>
         </button>
       </nav>
-
       {/* ───────────── HERO ───────────── */}
       <section className="hero" id="home">
+        {/* Animated background blobs */}
+        <div className="hero-blob hero-blob-1" aria-hidden="true"></div>
+        <div className="hero-blob hero-blob-2" aria-hidden="true"></div>
+        <div className="hero-blob hero-blob-3" aria-hidden="true"></div>
+        <div className="hero-grain" aria-hidden="true"></div>
+
         <div className="hero-inner">
+          {/* Left: copy */}
           <div className="hero-copy">
             <span className="hero-stamp">
-              <Sparkles size={13}/> DECEMBER 29 · NUTRITION QUEEN'S DAY
+              <span className="hero-stamp-dot"></span>
+              DECEMBER 30 · NUTRITION QUEEN'S DAY
             </span>
             <p className="script-line">for my Darling,</p>
-            <h1>Happy Birthday,<br/><em>Afsah.</em></h1>
+            <h1>
+              Happy Birthday,<br />
+              <em>Afsah.</em>
+            </h1>
             <p className="hero-description">
               A tiny corner of the internet, made with a whole lot of love —
               and a little extra goodness — just to celebrate you, Bestie.
             </p>
+
             <div className="hero-actions">
-              <button className="primary-button" onClick={() => { setOpened(true); burst(); scrollTo("birthday"); }}>
-                open your surprise <Heart size={15} fill="currentColor"/>
+              <button
+                className="primary-button"
+                onClick={() => { setOpened(true); burst(); scrollTo("birthday"); }}
+              >
+                open your surprise <Heart size={15} fill="currentColor" />
               </button>
               <button className="ghost-button" onClick={() => scrollTo("letter")}>
                 read the letter
               </button>
             </div>
-            <div className="scroll-hint"><span></span> scroll to explore</div>
+
+            {/* Trust bar */}
+            <div className="hero-trust">
+              <div className="hero-trust-item">
+                <span className="trust-icon">🎓</span>
+                <span>Since 2018</span>
+              </div>
+              <span className="trust-sep">·</span>
+              <div className="hero-trust-item">
+                <span className="trust-icon">🥑</span>
+                <span>Nutritionist</span>
+              </div>
+              <span className="trust-sep">·</span>
+              <div className="hero-trust-item">
+                <span className="trust-icon">🐾</span>
+                <span>Cat mom</span>
+              </div>
+              <span className="trust-sep">·</span>
+              <div className="hero-trust-item">
+                <span className="trust-icon">♑</span>
+                <span>Capricorn</span>
+              </div>
+            </div>
+
+            <div className="scroll-hint">
+              <span className="scroll-line"></span>
+              <span>scroll to explore</span>
+            </div>
           </div>
+
+          {/* Right: layered art */}
           <div className="hero-art">
-            <div className="hero-ring ring-1"></div>
-            <div className="hero-ring ring-2"></div>
-            <div className="hero-ring ring-3"></div>
-            <div className="sun-disc"><span>✦</span></div>
-            <div className="hero-heart">♡</div>
-            <div className="hero-fruit fruit-left">🍓</div>
-            <div className="hero-fruit fruit-right">🍒</div>
-            <div className="hero-mini">a day as lovely<br/>as you are</div>
+            {/* Floating badge */}
+            <div className="hero-badge hero-badge-top">
+              <span className="badge-emoji">☕</span>
+              <span className="badge-text">coffee<br/>powered</span>
+            </div>
+
+            {/* Orbital system */}
+            <div className="hero-orbit-system">
+              <div className="hero-ring ring-1"></div>
+              <div className="hero-ring ring-2"></div>
+              <div className="hero-ring ring-3"></div>
+
+              {/* Orbiting icons */}
+              <div className="orbit-spinner orbit-spinner-1">
+                <span className="orbit-item">🍓</span>
+              </div>
+              <div className="orbit-spinner orbit-spinner-2">
+                <span className="orbit-item">🍒</span>
+              </div>
+              <div className="orbit-spinner orbit-spinner-3">
+                <span className="orbit-item">🌿</span>
+              </div>
+
+              {/* Center sun disc */}
+              <div className="sun-disc">
+                <div className="sun-disc-ring"></div>
+                <span className="sun-glyph">✦</span>
+                <span className="sun-caption">a day as lovely<br/>as you are</span>
+              </div>
+            </div>
+
+            {/* Floating polaroid photos */}
+            <div className="hero-polaroid hero-polaroid-1">
+              <div className="polaroid-photo">
+                <span>🐱</span>
+              </div>
+              <p className="polaroid-caption">cat mom</p>
+            </div>
+            <div className="hero-polaroid hero-polaroid-2">
+              <div className="polaroid-photo">
+                <span>☕</span>
+              </div>
+              <p className="polaroid-caption">coffee lover</p>
+            </div>
+
+            {/* Sparkle accents */}
+            <span className="hero-sparkle sparkle-1">✦</span>
+            <span className="hero-sparkle sparkle-2">✧</span>
+            <span className="hero-sparkle sparkle-3">✦</span>
           </div>
         </div>
-        <div className="hero-bottom-note">THE WORLD IS A LITTLE SWEETER WITH YOU IN IT <span>♡</span></div>
+
+        <div className="hero-bottom-note">
+          THE WORLD IS A LITTLE SWEETER WITH YOU IN IT <span>♡</span>
+        </div>
       </section>
 
       {/* ───────────── BIRTHDAY ───────────── */}
@@ -359,7 +446,7 @@ export default function App() {
                 </div>
               ))}
             </div>
-            <div className="date-pill"><Cake size={15}/> DECEMBER 29 <span>·</span> CAPRICORN ♑</div>
+            <div className="date-pill"><Cake size={15}/> DECEMBER 30 <span>·</span> CAPRICORN ♑</div>
             <p className="countdown-note">A new chapter, a fresh little orbit around the sun.</p>
           </div>
         </div>
@@ -537,9 +624,6 @@ export default function App() {
           </div>
         </div>
 
-        <p className="cat-photo-tip">
-          <PawPrint size={14}/> Add real cat photos to <code>public/photos/cat-1.jpg</code>, <code>cat-2.jpg</code>, <code>cat-3.jpg</code> — she'll love you forever.
-        </p>
       </section>
 
       {/* ───────────── ELDER DAUGHTER CLUB ───────────── */}
@@ -592,7 +676,7 @@ export default function App() {
         <div className="aquarius-grid">
           <motion.div className="sign-card capricorn" whileHover={{ y: -5 }}>
             <div className="sign-symbol">♑</div>
-            <span className="tiny-label">AFSAH · DEC 29</span>
+            <span className="tiny-label">AFSAH · DEC 30</span>
             <h3>Capricorn</h3>
             <p>
               Grounded, steady, quietly powerful. You're the friend who actually answers the
@@ -692,9 +776,7 @@ export default function App() {
             </motion.button>
           ))}
         </div>
-        <p className="memory-tip">
-          <Camera size={15}/> Add your favourite photos in <code>public/photos</code> and name them photo-1.jpg to photo-4.jpg.
-        </p>
+      
       </section>
 
       {/* ───────────── SINCE 2018 — EDITABLE TIMELINE ───────────── */}
@@ -1099,7 +1181,7 @@ export default function App() {
         <div className="footer-star">✦</div>
         <p className="script-line">always remember, Darling...</p>
         <h2>You are loved.<br/><em>More than you know.</em></h2>
-        <p className="footer-small">HAPPY 29TH OF DECEMBER · MADE WITH LOVE FOR AFSAH · SINCE 2018 ♡</p>
+        <p className="footer-small">HAPPY 30TH OF DECEMBER · MADE WITH LOVE FOR AFSAH · SINCE 2018 ♡</p>
         <div className="footer-bottom">
           <span>♡ a little universe for Afsah</span>
           <span>made with love, just for you</span>
